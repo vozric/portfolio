@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CreatorMew - Roblox UI/UX</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20">
+    <link rel="stylesheet" href="style.css?v=21">
     <!-- FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -44,21 +44,38 @@
     <!-- Portfolio Section -->
     <section id="portfolio" class="portfolio">
         <div class="container">
-            <h2 class="section-title scroll-anim">My Recent works</h2>
-            <div class="carousel-container scroll-anim delay-1">
-                <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
-                <div class="carousel-track">
-                    <img src="showcase 1 (1).jpeg" class="carousel-slide active" alt="Showcase 1">
-                    <img src="showcase 2 (1).jpeg" class="carousel-slide" alt="Showcase 2">
-                    <img src="showcase 4.jpeg" class="carousel-slide" alt="Showcase 4">
-                    <img src="codes1 (1).png" class="carousel-slide" alt="Codes UI">
-                    <img src="showcase5.jpeg" class="carousel-slide" alt="Showcase 5">
-                    <img src="showcase3 (1).jpeg" class="carousel-slide" alt="Showcase 3">
-                </div>
-                <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+            <h2 class="section-title scroll-anim">Recent Work</h2>
+            <div class="work-grid scroll-anim delay-1">
+                <a class="work-item featured" href="play-menu.webp">
+                    <img src="play-menu-small.webp" width="960" height="540" loading="lazy" alt="Casual, team and ranked match choices against a village backdrop">
+                    <span>Play Menu</span>
+                </a>
+                <a class="work-item featured" href="unit-archive.webp">
+                    <img src="unit-archive-small.webp" width="960" height="540" loading="lazy" alt="Gold-trimmed character inventory with search and equip controls">
+                    <span>Unit Archive</span>
+                </a>
+                <a class="work-item" href="showcase 1 (1).jpeg">
+                    <img src="showcase 1 (1).jpeg" width="1400" height="788" loading="lazy" alt="Rocket-themed speed upgrade with level and cost">
+                    <span>Speed Upgrade</span>
+                </a>
+                <a class="work-item" href="showcase 2 (1).jpeg">
+                    <img src="showcase 2 (1).jpeg" width="1400" height="788" loading="lazy" alt="Reward track with a coin reward ready to claim">
+                    <span>Battle Pass</span>
+                </a>
+                <a class="work-item" href="codes1 (1).png">
+                    <img src="codes1 (1).png" width="1400" height="769" loading="lazy" alt="Green and black code entry form with a claim button">
+                    <span>Code Redemption</span>
+                </a>
             </div>
-
-
+            <dialog id="viewer" aria-labelledby="work-title">
+                <div class="viewer-bar">
+                    <strong id="work-title" aria-live="polite"></strong>
+                    <button type="button" class="prev-btn" aria-label="Previous design">&#8592;</button>
+                    <button type="button" class="next-btn" aria-label="Next design">&#8594;</button>
+                    <button type="button" class="close-btn" aria-label="Close preview" autofocus>&times;</button>
+                </div>
+                <img alt="">
+            </dialog>
         </div>
     </section>
 
@@ -72,14 +89,14 @@
                 <!-- Card 1 -->
                 <div class="card scroll-anim delay-2">
                     <div class="card-header">
-                        <h3>Per Frame</h3>
+                        <h3>Non-Scripted UI</h3>
                         <div class="price">
                             <span class="robux-text" style="margin-right: 10px; font-weight: 800;">R$</span>
-                            <span class="counter" data-target="3000">0</span>+
+                            <span class="counter" data-target="2000">2,000</span>+
                         </div>
                     </div>
                     <ul class="features">
-                        <li><i class="fas fa-check-circle"></i> High-quality individual frames</li>
+                        <li><i class="fas fa-check-circle"></i> Price per individual frame</li>
                         <li><i class="fas fa-check-circle"></i> Consistent theme & design</li>
                         <li><i class="fas fa-check-circle"></i> Perfect for specific game menus</li>
                         <li><i class="fas fa-info-circle"></i> Price increases based on complexity</li>
@@ -93,11 +110,11 @@
                         <h3>Scripted UI</h3>
                         <div class="price">
                             <span class="robux-text" style="margin-right: 10px; font-weight: 800;">R$</span>
-                            <span class="counter" data-target="5000">0</span>+
+                            <span class="counter" data-target="3500">3,500</span>+
                         </div>
                     </div>
                     <ul class="features">
-                        <li><i class="fas fa-check-circle"></i> Completely scripted ready to use</li>
+                        <li><i class="fas fa-check-circle"></i> Fully scripted and ready to use</li>
                         <li><i class="fas fa-check-circle"></i> Cohesive visual language</li>
                         <li><i class="fas fa-check-circle"></i> Revisions included</li>
                         <li><i class="fas fa-info-circle"></i> Negotiable based on project scope</li>
@@ -168,21 +185,41 @@
             });
         });
 
-        // Carousel Logic
-        const slides = document.querySelectorAll('.carousel-slide');
+        // The gallery links still open the full images without dialog support.
+        const viewer = document.querySelector('#viewer');
+        const items = [...document.querySelectorAll('.work-item')];
+        const preview = viewer.querySelector('img');
         let currentSlide = 0;
 
-        document.querySelector('.next-btn').addEventListener('click', () => {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide + 1) % slides.length;
-            slides[currentSlide].classList.add('active');
-        });
+        function showSlide(index) {
+            currentSlide = (index + items.length) % items.length;
+            const item = items[currentSlide];
+            preview.alt = item.querySelector('img').alt;
+            preview.src = item.href;
+            viewer.querySelector('#work-title').textContent = item.querySelector('span').textContent;
+        }
 
-        document.querySelector('.prev-btn').addEventListener('click', () => {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-            slides[currentSlide].classList.add('active');
-        });
+        if (viewer.showModal) {
+            items.forEach((item, index) => {
+                item.setAttribute('aria-haspopup', 'dialog');
+                item.addEventListener('click', event => {
+                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    showSlide(index);
+                    viewer.showModal();
+                });
+            });
+            viewer.querySelector('.next-btn').onclick = () => showSlide(currentSlide + 1);
+            viewer.querySelector('.prev-btn').onclick = () => showSlide(currentSlide - 1);
+            viewer.querySelector('.close-btn').onclick = () => viewer.close();
+            viewer.addEventListener('keydown', event => {
+                if (event.key === 'ArrowRight') showSlide(currentSlide + 1);
+                if (event.key === 'ArrowLeft') showSlide(currentSlide - 1);
+            });
+            viewer.addEventListener('click', event => {
+                if (event.target === viewer) viewer.close();
+            });
+        }
 
         // --- Premium Animations Logic ---
         
@@ -233,10 +270,10 @@
                     const updateCounter = () => {
                         current += increment;
                         if (current < finalValue) {
-                            target.innerText = Math.ceil(current).toLocaleString();
+                            target.innerText = Math.ceil(current).toLocaleString('en-US');
                             requestAnimationFrame(updateCounter);
                         } else {
-                            target.innerText = finalValue.toLocaleString();
+                            target.innerText = finalValue.toLocaleString('en-US');
                         }
                     };
                     updateCounter();
