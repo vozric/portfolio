@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 61 50'%3E%3Cpath fill='%23dcff34' d='M4 0 21 10H40L57 0 54 19 61 32 45 46H16L0 32 7 19Z'/%3E%3Cpath fill='%23090a0d' d='M9 22 26 27 24 33 15 32ZM52 22 35 27 37 33 46 32ZM27 35H34L30.5 39Z'/%3E%3C/svg%3E">
+<meta name="description" content="Browse CreatorMew's Roblox UI designs, compare design and scripting prices, and get in touch about a commission.">
+<title>CreatorMew — Roblox UI/UX Designer</title>
+<script>try{if(localStorage.getItem('mew-theme')==='red')document.documentElement.classList.add('red')}catch{}</script>
+<link rel="stylesheet" href="motion.css">
+<link rel="preload" href="mew.wasm" as="fetch" crossorigin>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="cat" viewBox="0 0 61 50"><path fill="currentColor" d="M4 0 21 10H40L57 0 54 19 61 32 45 46H16L0 32 7 19Z"/><path fill="#0a0b0d" d="M9 22 26 27 24 33 15 32ZM52 22 35 27 37 33 46 32ZM27 35H34L30.5 39Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12H21M13 4L21 12L13 20"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 10V3H10M14 3H21V10M21 14V21H14M10 21H3V14"/></symbol>
+<symbol id="discord" viewBox="0 0 24 20"><path fill="currentColor" fill-rule="evenodd" d="M5 2L9 .6 10 2.7Q12 2 14 2.7L15 .6 19 2Q23 7 23.5 16L18 19 16.5 17 19 15Q12 18 5 15L7.5 17 6 19 .5 16Q1 7 5 2M6 10.5a2.1 2.5 0 1 0 4.2 0a2.1 2.5 0 1 0-4.2 0M14 10.5a2.1 2.5 0 1 0 4.2 0a2.1 2.5 0 1 0-4.2 0"/></symbol>
+<symbol id="star" viewBox="0 0 60 60"><path fill="currentColor" d="M30 0Q33 27 60 30Q33 33 30 60Q27 33 0 30Q27 27 30 0"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></symbol>
+</defs>
+</svg>
+<audio id="sounds" src="mew-fx.mp3" preload="none"></audio>
+<div id="curtain" hidden>
+ <canvas id="field" aria-hidden="true"></canvas>
+ <button class="face pet" aria-label="Pet the cat">
+  <svg viewBox="0 0 180 144">
+   <defs>
+    <linearGradient id="shell" x2="0.3" y2="1">
+     <stop stop-color="white"/><stop offset=".37" stop-color="#e9edf6"/><stop offset="1" stop-color="#9298ad"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0.3" y2="1">
+     <stop stop-color="#f6f7fd"/><stop offset="1" stop-color="#596071"/>
+    </linearGradient>
+   </defs>
+   <path d="M11 5 64 32H116L169 5 157 56 177 96 131 140H49L3 96 23 56Z" fill="#353945"/>
+   <path d="M11 2 64 30H116L169 2 157 55 177 94 131 134H49L3 94 23 55Z" fill="url(#shell)" stroke="white" stroke-width="1.4"/>
+   <path d="M11 2 64 30 23 55ZM169 2 116 30 157 55Z" fill="url(#edge)"/>
+   <path d="M23 55 64 30H116L157 55 90 64Z" fill="#fff"/>
+   <path d="M3 94 47 103 90 124 49 134ZM177 94 133 103 90 124 131 134Z" fill="#788095"/>
+   <path d="M49 134 90 124 131 134Z" fill="#d3d9e7"/>
+   <path d="M23 55 90 69 157 55 169 90 126 111H54L11 90Z" fill="#101218" stroke="#bdc4d2" stroke-width="2"/>
+   <g class="eyes" fill="var(--lime)">
+    <path d="M29 69 77 82 69 98 46 94ZM151 69 103 82 111 98 134 94Z"/>
+   </g>
+   <path d="M83 99H97L90 106Z" fill="#fff"/>
+  </svg>
+ </button>
+ <div class="belt"><div class="tape" aria-hidden="true">BELT_MARKS</div></div>
+ <div class="readout">
+  <div><span>Loading</span><output aria-hidden="true">0%</output></div>
+  <div class="track" role="progressbar" aria-label="Loading portfolio" aria-valuenow="0"><i></i></div>
+ </div>
+ <button class="skip">Skip <svg><use href="#arrow"/></svg></button>
+</div>
+<script>
+window.introFallback=setTimeout(()=>{
+ document.querySelector('#curtain').hidden=true;
+ document.documentElement.classList.remove('loading');
+ document.querySelectorAll('header,main,footer').forEach(el=>el.inert=false);
+},10000);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelector('#curtain').hidden=false;
+  document.documentElement.classList.add('loading');
+}
+</script>
+<header class="wrap">
+ <div class="brand">CAT_BUTTON<a href="#work" aria-label="CreatorMew home">CreatorMew</a></div>
+ <nav>SOUND_BUTTON<a href="#pricing">Pricing</a><a class="discord" href="DISCORD_URL" target="_blank" rel="noopener"><svg><use href="#discord"/></svg>Discord<svg class="up"><use href="#arrow"/></svg></a></nav>
+</header>
+<main>
+<section id="work" class="hero">
+ <div class="ambient" aria-hidden="true"></div>
+ <div class="wrap layout">
+  <div class="intro">
+   <div class="label">Roblox UI designer</div>
+   <h1 aria-label="CreatorMew">
+   <svg viewBox="0 0 496 246" role="img" aria-label="CreatorMew">
+    <g transform="translate(29 27) skewY(-3.5) skewX(-11)" fill-rule="evenodd">
+     <g class="creator" fill="#fcfcf6">
+      <path d="M0 12 12 0H57V23H26V71H57V94H0Z"/>
+      <path d="M62 0H112L124 12V49L112 60L127 94H99L87 61V94H62ZM87 22V42H99V22Z"/>
+      <path d="M130 0H185V22H155V36H180V57H155V72H185V94H130Z"/>
+      <path d="M187 94 205 0H242L258 94H232L230 78H215L212 94ZM218 58H228L224 23Z"/>
+      <path d="M246 0H310V23H291V94H265V23H250Z"/>
+      <path d="M315 12 327 0H368L380 12V82L368 94H327L315 82ZM341 22V72H354V22Z"/>
+      <path d="M386 0H437L449 12V49L437 60L453 94H423L412 61V94H386ZM412 22V42H424V22Z"/>
+     </g>
+     <g class="mew" fill="var(--lime)">
+      <path d="M0 101H40L57 150 74 101H114V218H81V161L65 202H48L33 161V218H0Z"/>
+      <path d="M121 101H194V128H154V146H188V172H154V191H194V218H121Z"/>
+      <path d="M198 101H232L241 166 254 101H281L293 166 303 101H337L315 218H279L267 164 255 218H219Z"/>
+     </g>
+     <g class="flash"><path fill="#fafbf7" d="M393 104Q395 161 455 164Q396 167 393 224Q390 167 334 164Q390 161 393 104"/><path fill="var(--lime)" d="M436 97Q437 118 458 119Q437 120 436 141Q435 120 414 119Q435 118 436 97"/></g>
+    </g>
+   </svg>
+   </h1>
+   <p>I design and script menus for Roblox games.</p>
+   <div class="actions"><a class="action" href="#pricing">View pricing <svg class="down"><use href="#arrow"/></svg></a><span>From <strong>R$ 2,000</strong></span></div>
+  </div>
+  <div class="project" role="region" aria-label="Featured designs">
+   <div class="scene">
+    <div class="fallback"><img src="play-menu-small.webp" alt=""></div>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <button class="surface" aria-label="Open Play Menu at full size"></button>
+   </div>
+   <div class="controls">
+    <div class="count"><span>01</span><i>/</i><span class="total">04</span></div>
+    <h2 aria-live="polite">Play Menu</h2>
+    <button class="try" aria-label="Try Play Menu"><svg><use href="#play"/></svg>Try it</button>
+    <button class="maximize icon" aria-label="Enlarge design"><svg><use href="#expand"/></svg></button>
+    <button class="prev icon" aria-label="Previous design"><svg><use href="#arrow"/></svg></button>
+    <button class="next icon" aria-label="Next design"><svg><use href="#arrow"/></svg></button>
+   </div>
+   <div class="thumbs">THUMB_LIST</div>
+  </div>
+ </div>
+ <div class="wrap baseline">
+  <button class="replay"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 3v7h7" stroke="currentColor" stroke-width="2" fill="none"/></svg>Replay intro</button>
+  <div class="rule"></div>
+  <span class="hint">Drag to browse</span>
+  <span class="keys"><kbd>←</kbd> <kbd>→</kbd></span>
+ </div>
+</section>
+<div class="ribbon" aria-hidden="true"><div class="tape">BELT_MARKS</div></div>
+<section class="wrap pricing" id="pricing">
+ <div class="price-top"><h2>Pricing</h2>
+  <button id="calculate"><svg viewBox="0 0 24 24" fill="none"><g stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2M12 12h.2M16 12h.2M8 16.5h.2M12 16.5h.2M16 16.5h.2"/></g></svg>Calculator</button></div>
+ <div class="prices">
+  <article><h3>Non-scripted UI</h3><p class="amount">R$ <span class="value">2,000</span><span>+</span></p><p>Per frame</p>
+  <p class="includes">I design the menu. You handle the code.</p>
+  <a class="price-link" target="_blank" rel="noopener" href="DISCORD_URL">Request a quote <svg class="up"><use href="#arrow"/></svg></a></article>
+  <article><h3>Scripted UI</h3><p class="amount">R$ <span class="value">3,500</span><span>+</span></p><p>Starting price</p>
+  <p class="includes">I design and script the menu. Revisions are included.</p>
+  <a class="price-link" href="DISCORD_URL" target="_blank" rel="noopener">Request a quote <svg class="up"><use href="#arrow"/></svg></a></article>
+ </div>
+ <p class="note">I accept Robux only. Send me your menu list for a quote.</p>
+ <details><summary>Commission terms</summary>TERMS</details>
+ <div class="review"><div class="label">Client review · 10/10</div><blockquote>REVIEW</blockquote></div>
+</section>
+</main>
+<footer class="wrap"><div class="brand">CAT_BUTTON<a href="#work">CreatorMew</a></div><a href="DISCORD_URL" class="action" target="_blank" rel="noopener">Message on Discord <svg class="up"><use href="#arrow"/></svg></a></footer>
+<div id="theme-status" role="status"></div>
+<dialog id="viewer" aria-label="Project preview">
+ <div class="toolbar"><div class="viewer-cat">CAT_BUTTON</div><strong aria-live="polite"></strong>
+  <button class="swap">Screenshot</button>
+  SOUND_BUTTON
+  <button class="prev icon" aria-label="Previous design"><svg><use href="#arrow"/></svg></button>
+  <button class="next icon" aria-label="Next design"><svg><use href="#arrow"/></svg></button>
+  <button class="close icon" aria-label="Close preview" autofocus>×</button>
+ </div>
+ <div class="media">
+  <img class="original" alt="">
+  <div class="game" data-art="mode-art.webp" hidden>
+   <div class="artboard">
+    <div class="village"></div>
+    <div class="mode-panel">
+     <div class="play-banner"><svg><use href="#star"/></svg></div>
+     <button class="game-x" aria-label="Exit demo"></button>
+     <button class="mode casual" aria-label="Select Casual Match" data-choice="Casual"></button>
+     <button class="mode team" aria-label="Team Match locked" aria-disabled="true"></button>
+     <button class="mode ranked" aria-label="Select Ranked Match" data-choice="Ranked"></button>
+     <div class="lock-status" role="status"></div>
+    </div>
+   </div>
+   <div class="finish" hidden>
+    <div class="speed"></div><div class="spotlight"><div class="portrait"></div></div>
+    <div class="result">
+     <div class="selected"><svg viewBox="0 0 24 24"><path d="m3 12 6 6L21 5" fill="none" stroke="currentColor" stroke-width="4"/></svg>Selected</div>
+     <h3 aria-live="polite"></h3>
+     <button class="again">Pick again <svg><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</dialog>
+<dialog id="estimate" aria-labelledby="estimate-title">
+ <div class="toolbar"><h2 id="estimate-title">Price calculator</h2><button aria-label="Close calculator" class="close icon" autofocus>×</button></div>
+ <fieldset><legend>What do you need?</legend>
+  <label><input type="radio" name="service" checked value="2000">Design only</label>
+  <label><input type="radio" name="service" value="3500">Scripted UI</label>
+ </fieldset>
+ <div class="stepper"><label for="frames">Frames</label><button aria-label="Remove frame">−</button><input type="number" min="1" step="1" id="frames" value="1" required><button aria-label="Add frame">+</button></div>
+ <div class="quote"><div>Starting estimate</div><output id="total" for="frames">R$ 2,000+</output><small></small></div>
+ <p>The final quote depends on what each menu does.</p>
+ <a href="DISCORD_URL" target="_blank" rel="noopener" class="action">Request a quote <svg class="up"><use href="#arrow"/></svg></a>
+</dialog>
+<script>INTRO_JS</script>
+<script src="motion.js"></script>
+</body></html>
