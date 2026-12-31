@@ -1,288 +1,354 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CreatorMew - Roblox UI/UX</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=21">
-    <!-- FontAwesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 61 50'%3E%3Cpath fill='%23dcff34' d='M4 0 21 10H40L57 0 54 19 61 32 45 46H16L0 32 7 19Z'/%3E%3Cpath fill='%23090a0d' d='M9 22 26 27 24 33 15 32ZM52 22 35 27 37 33 46 32ZM27 35H34L30.5 39Z'/%3E%3C/svg%3E">
+<meta name="description" content="Browse CreatorMew's Roblox UI designs, compare design and scripting prices, and get in touch about a commission.">
+<title>CreatorMew — Roblox UI/UX Designer</title>
+<script>try{if(localStorage.getItem('mew-theme')==='red')document.documentElement.classList.add('red')}catch{}</script>
+<link rel="stylesheet" href="motion.css">
+<link rel="preload" href="mew.wasm" as="fetch" crossorigin>
 </head>
 <body>
-    <!-- Premium Loader -->
-    <div id="loader">
-        <div class="split split-top"></div>
-        <div class="split split-bottom"></div>
-        <div class="loading-line"></div>
-    </div>
-
-    <!-- Navbar -->
-    <nav class="load-anim">
-        <div class="logo">CreatorMew</div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#portfolio">Showcase</a></li>
-            <li><a href="#commissions">Pricing</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="glitch load-anim delay-1" data-text="CreatorMew">CreatorMew</h1>
-            <h2 class="load-anim delay-2" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 10px;">Roblox UI/UX designer</h2>
-            <p class="load-anim delay-3" style="font-size: 1.2rem; margin-bottom: 40px;">UI Designer with 2 years of experience</p>
-            <div class="load-anim delay-4">
-                <a href="#commissions" class="btn primary-btn">View Commission Info</a>
-                <a href="#portfolio" class="btn secondary-btn">See My Work</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio">
-        <div class="container">
-            <h2 class="section-title scroll-anim">Recent Work</h2>
-            <div class="work-grid scroll-anim delay-1">
-                <a class="work-item featured" href="play-menu.webp">
-                    <img src="play-menu-small.webp" width="960" height="540" loading="lazy" alt="Casual, team and ranked match choices against a village backdrop">
-                    <span>Play Menu</span>
-                </a>
-                <a class="work-item featured" href="unit-archive.webp">
-                    <img src="unit-archive-small.webp" width="960" height="540" loading="lazy" alt="Gold-trimmed character inventory with search and equip controls">
-                    <span>Unit Archive</span>
-                </a>
-                <a class="work-item" href="showcase 1 (1).jpeg">
-                    <img src="showcase 1 (1).jpeg" width="1400" height="788" loading="lazy" alt="Rocket-themed speed upgrade with level and cost">
-                    <span>Speed Upgrade</span>
-                </a>
-                <a class="work-item" href="showcase 2 (1).jpeg">
-                    <img src="showcase 2 (1).jpeg" width="1400" height="788" loading="lazy" alt="Reward track with a coin reward ready to claim">
-                    <span>Battle Pass</span>
-                </a>
-                <a class="work-item" href="codes1 (1).png">
-                    <img src="codes1 (1).png" width="1400" height="769" loading="lazy" alt="Green and black code entry form with a claim button">
-                    <span>Code Redemption</span>
-                </a>
-            </div>
-            <dialog id="viewer" aria-labelledby="work-title">
-                <div class="viewer-bar">
-                    <strong id="work-title" aria-live="polite"></strong>
-                    <button type="button" class="prev-btn" aria-label="Previous design">&#8592;</button>
-                    <button type="button" class="next-btn" aria-label="Next design">&#8594;</button>
-                    <button type="button" class="close-btn" aria-label="Close preview" autofocus>&times;</button>
-                </div>
-                <img alt="">
-            </dialog>
-        </div>
-    </section>
-
-    <!-- Commissions Section -->
-    <section id="commissions" class="commissions">
-        <div class="container">
-            <h2 class="section-title scroll-anim">Commission Pricing</h2>
-            <p class="section-subtitle scroll-anim delay-1">Payment accepted in Robux only. No USD.</p>
-            
-            <div class="pricing-cards">
-                <!-- Card 1 -->
-                <div class="card scroll-anim delay-2">
-                    <div class="card-header">
-                        <h3>Non-Scripted UI</h3>
-                        <div class="price">
-                            <span class="robux-text" style="margin-right: 10px; font-weight: 800;">R$</span>
-                            <span class="counter" data-target="2000">2,000</span>+
-                        </div>
-                    </div>
-                    <ul class="features">
-                        <li><i class="fas fa-check-circle"></i> Price per individual frame</li>
-                        <li><i class="fas fa-check-circle"></i> Consistent theme & design</li>
-                        <li><i class="fas fa-check-circle"></i> Perfect for specific game menus</li>
-                        <li><i class="fas fa-info-circle"></i> Price increases based on complexity</li>
-                    </ul>
-                </div>
-
-                <!-- Card 2 (Premium) -->
-                <div class="card premium-card scroll-anim delay-3">
-                    <div class="badge">Most Popular</div>
-                    <div class="card-header">
-                        <h3>Scripted UI</h3>
-                        <div class="price">
-                            <span class="robux-text" style="margin-right: 10px; font-weight: 800;">R$</span>
-                            <span class="counter" data-target="3500">3,500</span>+
-                        </div>
-                    </div>
-                    <ul class="features">
-                        <li><i class="fas fa-check-circle"></i> Fully scripted and ready to use</li>
-                        <li><i class="fas fa-check-circle"></i> Cohesive visual language</li>
-                        <li><i class="fas fa-check-circle"></i> Revisions included</li>
-                        <li><i class="fas fa-info-circle"></i> Negotiable based on project scope</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Reviews -->
-            <div class="reviews scroll-anim delay-4" style="margin-bottom: 60px; max-width: 800px; margin-left: auto; margin-right: auto;">
-                <h3 style="text-align: center; margin-bottom: 30px; font-size: 2rem;">Client Reviews</h3>
-                <div class="review-card" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 30px; border-radius: 12px;">
-                    <div class="review-header" style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                        <img src="default_pfp.png" alt="Client" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">
-                        <div>
-                            <h4 style="margin: 0; font-size: 1.2rem; color: var(--white);">Client</h4>
-                            <div class="stars" style="color: #f1c40f; font-size: 0.9rem; margin-top: 5px;">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <span style="color: var(--text-color); margin-left: 5px; font-weight: 600;">10/10</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p style="font-style: italic; color: #ccc; line-height: 1.6;">"It was great working with you, the service was fast and you were able to make exactly what I was looking for. Not to mention that you added just about everything I needed including the revisions I asked for."</p>
-                </div>
-                <p style="text-align: center; color: var(--text-color); font-size: 0.9rem; margin-top: 20px;">
-                    <i class="fas fa-user-secret" style="margin-right: 5px;"></i> I don't disclose the name and pfp of the client!
-                </p>
-            </div>
-
-            <div class="tos scroll-anim delay-5">
-                <h3>Terms of Service</h3>
-                <ul>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="cat" viewBox="0 0 61 50"><path fill="currentColor" d="M4 0 21 10H40L57 0 54 19 61 32 45 46H16L0 32 7 19Z"/><path fill="#0a0b0d" d="M9 22 26 27 24 33 15 32ZM52 22 35 27 37 33 46 32ZM27 35H34L30.5 39Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12H21M13 4L21 12L13 20"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 10V3H10M14 3H21V10M21 14V21H14M10 21H3V14"/></symbol>
+<symbol id="discord" viewBox="0 0 24 20"><path fill="currentColor" fill-rule="evenodd" d="M5 2L9 .6 10 2.7Q12 2 14 2.7L15 .6 19 2Q23 7 23.5 16L18 19 16.5 17 19 15Q12 18 5 15L7.5 17 6 19 .5 16Q1 7 5 2M6 10.5a2.1 2.5 0 1 0 4.2 0a2.1 2.5 0 1 0-4.2 0M14 10.5a2.1 2.5 0 1 0 4.2 0a2.1 2.5 0 1 0-4.2 0"/></symbol>
+<symbol id="star" viewBox="0 0 60 60"><path fill="currentColor" d="M30 0Q33 27 60 30Q33 33 30 60Q27 33 0 30Q27 27 30 0"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></symbol>
+</defs>
+</svg>
+<audio id="sounds" src="mew-fx.mp3" preload="none"></audio>
+<div id="curtain" hidden>
+ <canvas id="field" aria-hidden="true"></canvas>
+ <button class="face pet" aria-label="Pet the cat">
+  <svg viewBox="0 0 180 144">
+   <defs>
+    <linearGradient id="shell" x2="0.3" y2="1">
+     <stop stop-color="white"/><stop offset=".37" stop-color="#e9edf6"/><stop offset="1" stop-color="#9298ad"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0.3" y2="1">
+     <stop stop-color="#f6f7fd"/><stop offset="1" stop-color="#596071"/>
+    </linearGradient>
+   </defs>
+   <path d="M11 5 64 32H116L169 5 157 56 177 96 131 140H49L3 96 23 56Z" fill="#353945"/>
+   <path d="M11 2 64 30H116L169 2 157 55 177 94 131 134H49L3 94 23 55Z" fill="url(#shell)" stroke="white" stroke-width="1.4"/>
+   <path d="M11 2 64 30 23 55ZM169 2 116 30 157 55Z" fill="url(#edge)"/>
+   <path d="M23 55 64 30H116L157 55 90 64Z" fill="#fff"/>
+   <path d="M3 94 47 103 90 124 49 134ZM177 94 133 103 90 124 131 134Z" fill="#788095"/>
+   <path d="M49 134 90 124 131 134Z" fill="#d3d9e7"/>
+   <path d="M23 55 90 69 157 55 169 90 126 111H54L11 90Z" fill="#101218" stroke="#bdc4d2" stroke-width="2"/>
+   <g class="eyes" fill="var(--lime)">
+    <path d="M29 69 77 82 69 98 46 94ZM151 69 103 82 111 98 134 94Z"/>
+   </g>
+   <path d="M83 99H97L90 106Z" fill="#fff"/>
+  </svg>
+ </button>
+ <div class="belt"><div class="tape" aria-hidden="true"><span>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg></span><span>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg></span></div></div>
+ <div class="readout">
+  <div><span>Loading</span><output aria-hidden="true">0%</output></div>
+  <div class="track" role="progressbar" aria-label="Loading portfolio" aria-valuenow="0"><i></i></div>
+ </div>
+ <button class="skip">Skip <svg><use href="#arrow"/></svg></button>
+</div>
+<script>
+window.introFallback=setTimeout(()=>{
+ document.querySelector('#curtain').hidden=true;
+ document.documentElement.classList.remove('loading');
+ document.querySelectorAll('header,main,footer').forEach(el=>el.inert=false);
+},10000);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelector('#curtain').hidden=false;
+  document.documentElement.classList.add('loading');
+}
+</script>
+<header class="wrap">
+ <div class="brand"><button class="pet cat" aria-label="Pet the cat"><svg viewBox="0 0 61 50" aria-hidden="true"><path fill="currentColor" d="M4 0 21 10H40L57 0 54 19 61 32 45 46H16L0 32 7 19Z"/><g class="gaze"><path class="blink" fill="#0a0b0d" d="M9 22 26 27 24 33 15 32ZM52 22 35 27 37 33 46 32Z"/></g><path fill="#0a0b0d" d="M27 35H34L30.5 39Z"/></svg></button><a href="#work" aria-label="CreatorMew home">CreatorMew</a></div>
+ <nav><button class="sound" aria-label="Sound effects" aria-pressed="false" title="Turn on sound"><svg viewBox="0 0 24 24"><use href="#speaker"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path class="mute" d="m17 10 5 5m-5 0 5-5"/><path class="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></g></svg></button><a href="#pricing">Pricing</a><a class="discord" href="https://discord.com/users/1355857057873531021" target="_blank" rel="noopener"><svg><use href="#discord"/></svg>Discord<svg class="up"><use href="#arrow"/></svg></a></nav>
+</header>
+<main>
+<section id="work" class="hero">
+ <div class="ambient" aria-hidden="true"></div>
+ <div class="wrap layout">
+  <div class="intro">
+   <div class="label">Roblox UI designer</div>
+   <h1 aria-label="CreatorMew">
+   <svg viewBox="0 0 496 246" role="img" aria-label="CreatorMew">
+    <g transform="translate(44 29) skewY(-3.5) skewX(-11)" fill-rule="evenodd">
+     <g class="creator" fill="#fcfcf6">
+      <path d="M0 12 12 0H57V23H26V71H57V94H0Z"/>
+      <path d="M62 0H112L124 12V49L112 60L127 94H99L87 61V94H62ZM87 22V42H99V22Z"/>
+      <path d="M130 0H185V22H155V36H180V57H155V72H185V94H130Z"/>
+      <path d="M187 94 205 0H242L258 94H232L230 78H215L212 94ZM218 58H228L224 23Z"/>
+      <path d="M246 0H310V23H291V94H265V23H250Z"/>
+      <path d="M315 12 327 0H368L380 12V82L368 94H327L315 82ZM341 22V72H354V22Z"/>
+      <path d="M386 0H437L449 12V49L437 60L453 94H423L412 61V94H386ZM412 22V42H424V22Z"/>
+     </g>
+     <g class="mew" fill="var(--lime)">
+      <path d="M0 101H40L57 150 74 101H114V218H81V161L65 202H48L33 161V218H0Z"/>
+      <path d="M121 101H194V128H154V146H188V172H154V191H194V218H121Z"/>
+      <path d="M198 101H232L241 166 254 101H281L293 166 303 101H337L315 218H279L267 164 255 218H219Z"/>
+     </g>
+     <g class="flash"><path fill="#fafbf7" d="M393 104Q395 161 455 164Q396 167 393 224Q390 167 334 164Q390 161 393 104"/><path fill="var(--lime)" d="M436 97Q437 118 458 119Q437 120 436 141Q435 120 414 119Q435 118 436 97"/></g>
+    </g>
+   </svg>
+   </h1>
+   <p>I design and script menus for Roblox games.</p>
+   <div class="actions"><a class="action" href="#pricing">View pricing <svg class="down"><use href="#arrow"/></svg></a><span>From <strong>R$ 2,000</strong></span></div>
+  </div>
+  <div class="project" role="region" aria-label="Featured designs">
+   <div class="scene">
+    <div class="fallback"><img src="play-menu-small.webp" alt=""></div>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <button class="surface" aria-label="Open Play Menu at full size"></button>
+   </div>
+   <div class="controls">
+    <div class="count"><span>01</span><i>/</i><span class="total">04</span></div>
+    <h2 aria-live="polite">Play Menu</h2>
+    <button class="try" aria-label="Try Play Menu"><svg><use href="#play"/></svg>Try it</button>
+    <button class="maximize icon" aria-label="Enlarge design"><svg><use href="#expand"/></svg></button>
+    <button class="prev icon" aria-label="Previous design"><svg><use href="#arrow"/></svg></button>
+    <button class="next icon" aria-label="Next design"><svg><use href="#arrow"/></svg></button>
+   </div>
+   <div class="thumbs"><button title="Play Menu" aria-label="Show Play Menu" aria-pressed="true" data-large="play-menu.webp"><img alt="Casual, team and ranked match choices against a village backdrop" src="play-menu-small.webp"></button>
+<button title="Unit Archive" aria-label="Show Unit Archive" aria-pressed="false" data-large="unit-archive.webp"><img alt="Gold-trimmed character inventory with search and equip controls" src="unit-archive-small.webp"></button>
+<button title="Speed Upgrade" aria-label="Show Speed Upgrade" aria-pressed="false" data-large="showcase 1 (1).jpeg"><img alt="Rocket-themed speed upgrade with level and cost" src="showcase 1 (1).jpeg"></button>
+<button title="Battle Pass" aria-label="Show Battle Pass" aria-pressed="false" data-large="showcase 2 (1).jpeg"><img alt="Reward track with a coin reward ready to claim" src="showcase 2 (1).jpeg"></button></div>
+  </div>
+ </div>
+ <div class="wrap baseline">
+  <button class="replay"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 3v7h7" stroke="currentColor" stroke-width="2" fill="none"/></svg>Replay intro</button>
+  <div class="rule"></div>
+  <span class="hint">Drag to browse</span>
+  <span class="keys"><kbd>←</kbd> <kbd>→</kbd></span>
+ </div>
+</section>
+<div class="ribbon" aria-hidden="true"><div class="tape"><span>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg></span><span>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg>CreatorMew <svg><use href="#star"/></svg></span></div></div>
+<section class="wrap pricing" id="pricing">
+ <div class="price-top"><h2>Pricing</h2>
+  <button id="calculate"><svg viewBox="0 0 24 24" fill="none"><g stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2M12 12h.2M16 12h.2M8 16.5h.2M12 16.5h.2M16 16.5h.2"/></g></svg>Calculator</button></div>
+ <div class="prices">
+  <article><h3>Non-scripted UI</h3><p class="amount">R$ <span class="value">2,000</span><span>+</span></p><p>Per frame</p>
+  <p class="includes">I design the menu. You handle the code.</p>
+  <a class="price-link" target="_blank" rel="noopener" href="https://discord.com/users/1355857057873531021">Request a quote <svg class="up"><use href="#arrow"/></svg></a></article>
+  <article><h3>Scripted UI</h3><p class="amount">R$ <span class="value">3,500</span><span>+</span></p><p>Starting price</p>
+  <p class="includes">I design and script the menu. Revisions are included.</p>
+  <a class="price-link" href="https://discord.com/users/1355857057873531021" target="_blank" rel="noopener">Request a quote <svg class="up"><use href="#arrow"/></svg></a></article>
+ </div>
+ <p class="note">I accept Robux only. Send me your menu list for a quote.</p>
+ <details><summary>Commission terms</summary><ul>
                     <li>Prices listed are starting points; final quotes depend on the size and complexity of the project.</li>
                     <li>I do not accept USD. Robux via Group Funds or Gamepass (tax covered by you).</li>
                     <li>A partial upfront payment is required before I start working.</li>
                     <li>Delivery times vary based on my schedule and the project size.</li>
                     <li>I have the full right to use the UI which I have done for my client in my portfolio.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="scroll-anim">Ready to order?</h2>
-            <p class="scroll-anim delay-1">Send me a message with your project details to get a custom quote.</p>
-            <div class="contact-methods scroll-anim delay-2">
-                <a href="https://discord.com/users/1355857057873531021" target="_blank" class="btn contact-btn"><i class="fab fa-discord"></i> Message on Discord</a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-    </footer>
-
-    <script>
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-
-        // The gallery links still open the full images without dialog support.
-        const viewer = document.querySelector('#viewer');
-        const items = [...document.querySelectorAll('.work-item')];
-        const preview = viewer.querySelector('img');
-        let currentSlide = 0;
-
-        function showSlide(index) {
-            currentSlide = (index + items.length) % items.length;
-            const item = items[currentSlide];
-            preview.alt = item.querySelector('img').alt;
-            preview.src = item.href;
-            viewer.querySelector('#work-title').textContent = item.querySelector('span').textContent;
-        }
-
-        if (viewer.showModal) {
-            items.forEach((item, index) => {
-                item.setAttribute('aria-haspopup', 'dialog');
-                item.addEventListener('click', event => {
-                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                    event.preventDefault();
-                    showSlide(index);
-                    viewer.showModal();
-                });
-            });
-            viewer.querySelector('.next-btn').onclick = () => showSlide(currentSlide + 1);
-            viewer.querySelector('.prev-btn').onclick = () => showSlide(currentSlide - 1);
-            viewer.querySelector('.close-btn').onclick = () => viewer.close();
-            viewer.addEventListener('keydown', event => {
-                if (event.key === 'ArrowRight') showSlide(currentSlide + 1);
-                if (event.key === 'ArrowLeft') showSlide(currentSlide - 1);
-            });
-            viewer.addEventListener('click', event => {
-                if (event.target === viewer) viewer.close();
-            });
-        }
-
-        // --- Premium Animations Logic ---
-        
-        // 1. Loader & Hero Animations
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').classList.add('open');
-                
-                // Start hero animations slightly after loader fades
-                setTimeout(() => {
-                    document.querySelectorAll('.load-anim').forEach(el => {
-                        el.classList.add('show-anim');
-                    });
-                }, 300);
-            }, 800); // 0.8s fake load time to feel premium
-        });
-
-        // 2. Scroll Animations (Intersection Observer)
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show-anim');
-                    // Optional: stop observing once animated
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.scroll-anim').forEach(el => {
-            observer.observe(el);
-        });
-
-        // 3. Animate counter
-        const counters = document.querySelectorAll('.counter');
-        const countObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const target = entry.target;
-                    const finalValue = parseInt(target.getAttribute('data-target'));
-                    let current = 0;
-                    const increment = finalValue / 40; // speed
-                    
-                    const updateCounter = () => {
-                        current += increment;
-                        if (current < finalValue) {
-                            target.innerText = Math.ceil(current).toLocaleString('en-US');
-                            requestAnimationFrame(updateCounter);
-                        } else {
-                            target.innerText = finalValue.toLocaleString('en-US');
-                        }
-                    };
-                    updateCounter();
-                    countObserver.unobserve(target); // Only animate once
-                }
-            });
-        }, { threshold: 0.1 });
-        
-        counters.forEach(counter => countObserver.observe(counter));
-    </script>
-</body>
-</html>
+                </ul></details>
+ <div class="review"><div class="label">Client review · 10/10</div><blockquote>"It was great working with you, the service was fast and you were able to make exactly what I was looking for. Not to mention that you added just about everything I needed including the revisions I asked for."</blockquote></div>
+</section>
+</main>
+<footer class="wrap"><div class="brand"><button class="pet cat" aria-label="Pet the cat"><svg viewBox="0 0 61 50" aria-hidden="true"><path fill="currentColor" d="M4 0 21 10H40L57 0 54 19 61 32 45 46H16L0 32 7 19Z"/><g class="gaze"><path class="blink" fill="#0a0b0d" d="M9 22 26 27 24 33 15 32ZM52 22 35 27 37 33 46 32Z"/></g><path fill="#0a0b0d" d="M27 35H34L30.5 39Z"/></svg></button><a href="#work">CreatorMew</a></div><a href="https://discord.com/users/1355857057873531021" class="action" target="_blank" rel="noopener">Message on Discord <svg class="up"><use href="#arrow"/></svg></a></footer>
+<div id="theme-status" role="status"></div>
+<dialog id="viewer" aria-label="Project preview">
+ <div class="toolbar"><div class="viewer-cat"><button class="pet cat" aria-label="Pet the cat"><svg viewBox="0 0 61 50" aria-hidden="true"><path fill="currentColor" d="M4 0 21 10H40L57 0 54 19 61 32 45 46H16L0 32 7 19Z"/><g class="gaze"><path class="blink" fill="#0a0b0d" d="M9 22 26 27 24 33 15 32ZM52 22 35 27 37 33 46 32Z"/></g><path fill="#0a0b0d" d="M27 35H34L30.5 39Z"/></svg></button></div><strong aria-live="polite"></strong>
+  <button class="swap">Screenshot</button>
+  <button class="sound" aria-label="Sound effects" aria-pressed="false" title="Turn on sound"><svg viewBox="0 0 24 24"><use href="#speaker"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path class="mute" d="m17 10 5 5m-5 0 5-5"/><path class="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></g></svg></button>
+  <button class="prev icon" aria-label="Previous design"><svg><use href="#arrow"/></svg></button>
+  <button class="next icon" aria-label="Next design"><svg><use href="#arrow"/></svg></button>
+  <button class="close icon" aria-label="Close preview" autofocus>×</button>
+ </div>
+ <div class="media">
+  <img class="original" alt="">
+  <div class="game" data-art="mode-art.webp" hidden>
+   <div class="artboard">
+    <div class="village"></div>
+    <div class="mode-panel">
+     <div class="play-banner"><svg><use href="#star"/></svg></div>
+     <button class="game-x" aria-label="Exit demo"></button>
+     <button class="mode casual" aria-label="Select Casual Match" data-choice="Casual"></button>
+     <button class="mode team" aria-label="Team Match locked" aria-disabled="true"></button>
+     <button class="mode ranked" aria-label="Select Ranked Match" data-choice="Ranked"></button>
+     <div class="lock-status" role="status"></div>
+    </div>
+   </div>
+   <div class="finish" hidden>
+    <div class="speed"></div><div class="spotlight"><div class="portrait"></div></div>
+    <div class="result">
+     <div class="selected"><svg viewBox="0 0 24 24"><path d="m3 12 6 6L21 5" fill="none" stroke="currentColor" stroke-width="4"/></svg>Selected</div>
+     <h3 aria-live="polite"></h3>
+     <button class="again">Pick again <svg><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</dialog>
+<dialog id="estimate" aria-labelledby="estimate-title">
+ <div class="toolbar"><h2 id="estimate-title">Price calculator</h2><button aria-label="Close calculator" class="close icon" autofocus>×</button></div>
+ <fieldset><legend>What do you need?</legend>
+  <label><input type="radio" name="service" checked value="2000">Design only</label>
+  <label><input type="radio" name="service" value="3500">Scripted UI</label>
+ </fieldset>
+ <div class="stepper"><label for="frames">Frames</label><button aria-label="Remove frame">−</button><input type="number" min="1" step="1" id="frames" value="1" required><button aria-label="Add frame">+</button></div>
+ <div class="quote"><div>Starting estimate</div><output id="total" for="frames">R$ 2,000+</output><small></small></div>
+ <p>The final quote depends on what each menu does.</p>
+ <a href="https://discord.com/users/1355857057873531021" target="_blank" rel="noopener" class="action">Request a quote <svg class="up"><use href="#arrow"/></svg></a>
+</dialog>
+<script>// Browser bridge. Rust computes the wave surface, the belt, the logo and load progress.
+window.mewRun=(()=>{
+ const $=s=>document.querySelector(s);
+ const root=document.documentElement, cover=$('#curtain'), canvas=$('#field');
+ const ctx=canvas.getContext('2d'), belt=$('.belt'), tape=$('.belt .tape');
+ const face=$('.face svg'), eyes=$('.eyes'), track=$('.track'), fill=$('.track i');
+ const output=$('.readout output'), replay=$('.replay'), skip=$('.skip');
+ const page=[$('header'),$('main'),$('footer')];
+ let moving=!cover.hidden, visible=true, wasm, mask=0, pending=0, last=0, active=!cover.hidden;
+ let width=0,height=0,period=0, cached=-1, releaseTimer=0, watchdog=0;
+ let restoring=false,drag=null;
+ const thumbnails=document.querySelectorAll('.thumbs img');
+ const assetReady=bit=>{mask|=1<<bit};
+ const measure=()=>{
+  width=canvas.clientWidth; height=canvas.clientHeight;
+  const scale=Math.min(1.5,devicePixelRatio||1);
+  canvas.width=Math.ceil(width*scale);canvas.height=Math.ceil(height*scale);
+  ctx.setTransform(scale,0,0,scale,0,0);
+  if(active)period=tape.firstElementChild.offsetWidth||1;
+ };
+ function schedule(){
+  if(!pending&&wasm&&moving&&!document.hidden&&(active||(visible&&!$('dialog').open)))pending=requestAnimationFrame(draw);
+ }
+ function reset(){
+  clearTimeout(watchdog);clearTimeout(releaseTimer);releaseTimer=0;
+  active=false;drag=null;
+  wasm?.drag_belt(0,1,false);
+  root.classList.remove('loading');
+  page.forEach(el=>el.inert=false);
+  cover.hidden=true;cover.classList.remove('leaving');
+  $('.ambient').append(canvas);canvas.hidden=!moving;
+  measure();schedule();
+  if(restoring)replay.focus({preventScroll:true});
+  restoring=false;
+  document.dispatchEvent(new Event('mew:open'));
+ }
+ function show(){
+  clearTimeout(releaseTimer);releaseTimer=0;
+  active=true;cover.hidden=false;root.classList.add('loading');
+  cover.prepend(canvas);canvas.hidden=false;
+  page.forEach(el=>el.inert=true);
+  output.textContent='0%';fill.style.transform='scaleX(0)';
+  track.setAttribute('aria-valuenow','0');cached=0;
+  wasm?.restart();last=performance.now();measure();schedule();
+  watchdog=setTimeout(reset,8000);
+ }
+ function draw(now){
+  pending=0;
+  if(!moving||(!active&&!visible)||!wasm)return;
+  if(!active&&now-last<31){schedule();return}
+  const dt=Math.max(0,(now-last)/1000);last=now;
+  const ptr=wasm.field(dt,width,height,mask,active,thumbnails.length+3);
+  const data=new Float32Array(wasm.memory.buffer,ptr);
+  ctx.clearRect(0,0,width,height);
+ ctx.fillStyle=root.classList.contains('red')?(active?'#ff5264':'#ee8a91'):(active?'#c7ed65':'#abbcce');
+  const end=10+data[9]*4;
+  for(let i=10;i<end;i+=4){
+   const size=data[i+2];
+   ctx.globalAlpha=data[i+3];
+   ctx.fillRect(data[i],data[i+1],size,size);
+  }
+  if(active){
+   const pct=Math.floor(data[0]*100);
+   if(pct!==cached){
+    cached=pct;
+    track.setAttribute('aria-valuenow',String(pct));
+    output.textContent=pct+'%';
+    fill.style.transform='scaleX('+data[0]+')';
+   }
+   const shift=data[1]%period;
+   tape.style.transform='translate3d('+(shift>0?shift-period:shift)+'px,0,0)';
+   belt.style.transform='translateY(-50%) rotate('+data[2]+'deg)';
+   belt.style.clipPath='inset(0 '+((1-data[7])*100)+'% 0 0)';
+   face.style.transform='perspective(500px) translate('+data[3]+'px,'+data[4]+'px) rotateY('+data[5]+'deg) rotateX('+data[6]+'deg) scale('+data[7]+')';
+   eyes.style.transform='translate('+data[3]*0.28+'px,'+data[4]*0.34+'px) scaleY('+data[8]+')';
+   if(pct===100&&!releaseTimer){
+    releaseTimer=setTimeout(()=>{
+     cover.classList.add('leaving');
+     root.classList.remove('loading');
+     document.dispatchEvent(new Event('mew:open'));
+     releaseTimer=setTimeout(reset,550);
+    },90);
+   }
+  }
+  schedule();
+ }
+ function aim(event){
+  if(!moving||!wasm||!visible&&!active)return;
+  const r=canvas.getBoundingClientRect();
+  const x=event.clientX-r.left,y=event.clientY-r.top;
+  if(y<0||y>height)return;
+  wasm.point(x*2/width-1,y*2/height-1);
+  if(event.type==='pointerdown')wasm.tap(x,y);
+ }
+ document.addEventListener('pointermove',aim,{passive:true});
+ document.addEventListener('pointerdown',aim,{passive:true});
+ belt.onpointerdown=e=>{
+  if(!active||!wasm||!e.isPrimary)return;
+  belt.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,time:e.timeStamp};
+  wasm.drag_belt(0,0,true);
+ };
+ belt.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return;
+  wasm.drag_belt(e.clientX-drag.x,(e.timeStamp-drag.time)/1000,true);
+  drag.x=e.clientX;drag.time=e.timeStamp;
+ };
+ belt.onlostpointercapture=e=>{
+  if(drag?.id!==e.pointerId)return;
+  wasm.drag_belt(0,(e.timeStamp-drag.time)/1000,false);
+  drag=null;
+ };
+ document.addEventListener('pointerleave',()=>wasm?.point(0,0));
+ new ResizeObserver(measure).observe(canvas);
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe($('.hero'));
+ document.addEventListener('visibilitychange',schedule);
+ $('dialog').addEventListener('close',schedule);
+ skip.onclick=reset;
+ document.addEventListener('keydown',e=>{if(active&&e.key==='Escape')reset()});
+ replay.onclick=()=>{if(moving&&wasm&&!active){restoring=true;show()}};
+ replay.disabled=true;
+ if(active)show();else reset();
+ clearTimeout(window.introFallback);
+ document.fonts.load('700 20px Space').catch(()=>{}).then(()=>{measure();assetReady(1)});
+ thumbnails.forEach((img,i)=>{
+  img.decode().catch(()=>{}).then(()=>assetReady(i+2));
+ });
+ const ready=(async()=>{
+  try{
+   const response=await fetch('mew.wasm');
+   if(!response.ok)throw new Error('Could not load motion module');
+   const {instance}=await WebAssembly.instantiate(await response.arrayBuffer());
+   wasm=instance.exports;
+   replay.disabled=false;
+   root.dataset.engine='rust';
+   assetReady(0);measure();schedule();
+   return wasm;
+  }catch(error){
+   console.warn('Motion is unavailable',error);
+   reset();return null;
+  }
+ })();
+ return {
+  ready,get active(){return active&&!cover.classList.contains('leaving')},
+  sceneReady(){assetReady(thumbnails.length+2)},
+  motion(value){
+   moving=value;canvas.hidden=!value;
+   if(!value&&active)reset();
+   if(value){measure();schedule()}
+  }
+ };
+})();
+</script>
+<script src="motion.js"></script>
+</body></html>
